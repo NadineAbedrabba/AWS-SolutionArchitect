@@ -56,54 +56,7 @@ A production-grade, highly available web application on AWS. EC2 instances run i
 
 ![Solution architecture](aws%20archi.drawio.png)
 
-> The image above is the draw.io diagram. It is exported as `.drawio.png`, so it can also be reopened and edited in [draw.io](https://app.diagrams.net/). The Mermaid diagram below is a text version that renders directly on GitHub.
-
-```mermaid
-flowchart TB
-    U([Users]) --> R53[Route 53]
-    R53 -- "www: dynamic" --> IGW
-    R53 -- "static: assets" --> CF[CloudFront]
-    CF --> S3[(S3 bucket)]
-
-    subgraph REGION["AWS Region"]
-        subgraph VPC["VPC 10.0.0.0/16"]
-            IGW[Internet Gateway]
-            subgraph PUB["Public subnets: AZ A and AZ B"]
-                ALB["Application Load Balancer + WAF"]
-                NATA[NAT Gateway A]
-                NATB[NAT Gateway B]
-            end
-            subgraph APP["Private app subnets: AZ A and AZ B"]
-                subgraph ASG["Auto Scaling group"]
-                    EC2A[EC2 in AZ A]
-                    EC2B[EC2 in AZ B]
-                end
-            end
-            subgraph DATA["Private data subnets: AZ A and AZ B"]
-                RDSP[("RDS primary: AZ A")]
-                RDSS[("RDS standby: AZ B")]
-            end
-        end
-    end
-
-    IGW --> ALB
-    ALB --> EC2A
-    ALB --> EC2B
-    EC2A --> RDSP
-    EC2B --> RDSP
-    RDSP <-. "synchronous replication" .-> RDSS
-    EC2A -.-> NATA
-    EC2B -.-> NATB
-    NATA -.-> IGW
-    NATB -.-> IGW
-
-    SSM[Systems Manager: Session Manager] -.-> EC2A
-    SSM -.-> EC2B
-    CW[CloudWatch dashboards and alarms] --> SNS[SNS topic]
-```
-
----
-
+> The image above is the draw.io diagram. 
 ## 3. AWS services used
 
 | Service | Role in the solution |
