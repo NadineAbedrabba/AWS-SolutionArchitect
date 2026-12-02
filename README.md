@@ -483,6 +483,3 @@ Delete in reverse order to avoid dependency errors, and confirm nothing remains 
 
 **Nadine Abd Rabah**
 
-## License
-
-Released under the MIT License. See `LICENSE` if included in the repository.
